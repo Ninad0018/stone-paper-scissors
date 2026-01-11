@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate RPS Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="homeScreen" class="container">
+        <h1 class="main-title">ROCK PAPER<br>SCISSORS</h1>
+        <button class="menu-btn bot" onclick="startAI()">PLAY WITH BOT</button>
+        <button class="menu-btn friend" onclick="generateFriendLink()">PLAY WITH FRIEND</button>
+    </div>
+
+    <div id="multiplayerSetup" class="container" style="display:none;">
+        <button class="exit-btn" onclick="exitGame()">EXIT</button>
+        <div id="createModeUI">
+            <h2 style="color: white;">SHARE LINK WITH FRIEND:</h2>
+            <div class="custom-code-display" id="shareLinkText"></div>
+            <button class="menu-btn bot" onclick="copyLink()">COPY LINK</button>
+        </div>
+        <div id="joinModeUI" style="display:none;">
+            <h2 style="color: white;">YOU ARE INVITED!</h2>
+            <button class="menu-btn join" onclick="joinFromLink()">JOIN NOW</button>
+        </div>
+    </div>
+
+    <div id="gameSection" class="container" style="display:none;">
+        <button class="exit-btn" onclick="exitGame()">EXIT</button>
+        <div class="score-board">
+            <div class="score">YOU: <span id="pScore">0</span></div>
+            <div class="round-txt">FIRST TO 3</div>
+            <div class="score">OPP: <span id="oScore">0</span></div>
+        </div>
+        
+        <div class="battle-arena">
+            <div class="side">
+                <img id="playerHand" src="images/stone.png" class="hand-img player-hand-flip">
+                <p style="color:white">YOU</p>
+            </div>
+            <div style="color:white; font-size: 24px;">VS</div>
+            <div class="side">
+                <img id="opponentHand" src="images/stone.png" class="hand-img">
+                <p style="color:white" id="oppName">OPPONENT</p>
+            </div>
+        </div>
+
+        <h2 id="status">CHOOSE YOUR WEAPON!</h2>
+        <div class="choice-row" id="weaponBox">
+            <div class="weapon" onclick="makeMove('stone')"><img src="images/stone.png"></div>
+            <div class="weapon" onclick="makeMove('paper')"><img src="images/paper.png"></div>
+            <div class="weapon" onclick="makeMove('scissor')"><img src="images/sciccer.png"></div>
+        </div>
+        <button id="rematchBtn" class="menu-btn join" style="display:none;" onclick="exitGame()">PLAY AGAIN</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
